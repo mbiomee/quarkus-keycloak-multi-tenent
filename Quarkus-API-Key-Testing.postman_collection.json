@@ -1,0 +1,158 @@
+{
+  "info": {
+    "name": "Quarkus API Key Authentication",
+    "description": "Testing API Key authentication for Controller2",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Controller2 - No Auth (Should Fail)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/controller2",
+          "host": ["{{base_url}}"],
+          "path": ["controller2"]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Should return 401 Unauthorized', function () {",
+              "    pm.response.to.have.status(401);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Controller2 - Valid API Key (X-API-Key)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "test-api-key-123"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/controller2",
+          "host": ["{{base_url}}"],
+          "path": ["controller2"]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Should return 200 OK', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Should contain API Key message', function () {",
+              "    pm.expect(pm.response.text()).to.include('API Key Authentication');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Controller2 - Valid API Key (Authorization)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "ApiKey test-api-key-123"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/controller2",
+          "host": ["{{base_url}}"],
+          "path": ["controller2"]
+        }
+      }
+    },
+    {
+      "name": "Controller2 - Admin Endpoint",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "admin-api-key-456"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/controller2/admin",
+          "host": ["{{base_url}}"],
+          "path": ["controller2", "admin"]
+        }
+      }
+    },
+    {
+      "name": "Controller2 - Public Endpoint",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/controller2/public",
+          "host": ["{{base_url}}"],
+          "path": ["controller2", "public"]
+        }
+      }
+    },
+    {
+      "name": "Controller2 - Invalid API Key",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "invalid-key"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/controller2",
+          "host": ["{{base_url}}"],
+          "path": ["controller2"]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Should return 401 Unauthorized', function () {",
+              "    pm.response.to.have.status(401);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Controller1 - OIDC (Should still work)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/controller1",
+          "host": ["{{base_url}}"],
+          "path": ["controller1"]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8081"
+    }
+  ]
+}

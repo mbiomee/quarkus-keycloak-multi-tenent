@@ -9,12 +9,14 @@ public class PathTenantResolver implements TenantResolver {
 
     @Override
     public String resolve(RoutingContext context) {
-        String path = context.request().path();
+        String path = context.normalizedPath();
+        
+        // Only handle Controller1 with OIDC - Controller2 uses API key auth
         if (path.startsWith("/controller1")) {
             return "realm1";
-        } else if (path.startsWith("/controller2")) {
-            return "realm2";
         }
+        
+        // Return null for all other paths (including /controller2)
         return null;
     }
 }

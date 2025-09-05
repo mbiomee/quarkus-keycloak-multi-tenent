@@ -8,10 +8,26 @@ import jakarta.ws.rs.core.MediaType;
 
 @Path("/controller2")
 public class Controller2 {
+    
     @GET
+    @RolesAllowed("api-user")
     @Produces(MediaType.TEXT_PLAIN)
-    @RolesAllowed("admin") // role from realm-2
     public String hello() {
-        return "Hello from Controller2 (realm-2) - Authenticated!";
+        return "Hello from Controller2 (API Key Authentication)";
+    }
+
+    @GET
+    @Path("/admin")
+    @RolesAllowed("admin")
+    @Produces(MediaType.TEXT_PLAIN)
+    public String admin() {
+        return "Admin endpoint from Controller2 (API Key Authentication)";
+    }
+
+    @GET
+    @Path("/public")
+    @Produces(MediaType.TEXT_PLAIN)
+    public String publicEndpoint() {
+        return "Public endpoint from Controller2 (No Authentication Required)";
     }
 }
